@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Love Story 🌻</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background: #fff8f0;
+  color: #5a3d35;
+  overflow-x: hidden;
+}
+
+/* 🌻 FALLING SUNFLOWERS */
+#flowers {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 999;
+}
+
+.flower {
+  position: absolute;
+  top: -60px;
+  animation: fall linear infinite;
+  opacity: 0.9;
+  filter: drop-shadow(0 3px 3px rgba(0,0,0,0.12));
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-70px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(55vh) rotate(180deg);
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+/* 🌻 COVER */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px 20px;
+  background:
+    radial-gradient(circle at top, #fff1c7, transparent 40%),
+    linear-gradient(135deg, #fff9ef, #ffe8df);
+  position: relative;
+}
+
+.hero-content {
+  max-width: 700px;
+  animation: fadeUp 1.5s ease;
+}
+
+.small {
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 13px;
+  color: #b77a3b;
+}
+
+h1 {
+  font-size: clamp(45px, 12vw, 90px);
+  color: #8b4a32;
+  margin: 15px 0;
+}
+
+.hero p {
+  font-size: 19px;
+  line-height: 1.8;
+}
+
+.scroll {
+  margin-top: 35px;
+  display: inline-block;
+  padding: 13px 25px;
+  border-radius: 30px;
+  background: #d89a45;
+  color: white;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(150, 90, 30, 0.2);
+}
+
+/* SECTIONS */
+section {
+  padding: 80px 20px;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 38px;
+  color: #8b4a32;
+  margin-bottom: 35px;
+}
+
+.card {
+  background: rgba(255,255,255,0.85);
+  padding: 30px;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(120,70,40,0.12);
+  margin-bottom: 25px;
+  line-height: 1.9;
+  font-size: 17px;
+}
+
+.highlight {
+  color: #c77b2d;
+  font-weight: bold;
+}
+
+/* HOW WE MET */
+.story {
+  background: #fff0d8;
+}
+
+.timeline {
+  border-left: 3px solid #d89a45;
+  padding-left: 25px;
+}
+
+.timeline-item {
+  margin-bottom: 35px;
+  position: relative;
+}
+
+.timeline-item::before {
+  content: "🌻";
+  position: absolute;
+  left: -42px;
+  top: 0;
+  font-size: 22px;
+}
+
+/* MEMORIES */
+.memories {
+  background: #fff8f0;
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.memory {
+  min-height: 180px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #ffe5b8, #ffd8cf);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  font-size: 18px;
+  box-shadow: 0 8px 20px rgba(120,70,40,0.1);
+}
+
+/* LOVE LETTER */
+.letter {
+  background: #fff0d8;
+}
+
+.letter-box {
+  background: #fffdf9;
+  border-radius: 25px;
+  padding: 35px;
+  box-shadow: 0 10px 30px rgba(120,70,40,0.12);
+  line-height: 2;
+  font-size: 18px;
+}
+
+.signature {
+  margin-top: 25px;
+  text-align: right;
+  font-style: italic;
+  color: #a45d37;
+}
+
+/* ANNIVERSARY */
+.anniversary {
+  text-align: center;
+  background: linear-gradient(135deg, #ffe8b6, #ffd9d9);
+}
+
+.anniversary h2 {
+  font-size: clamp(38px, 10vw, 65px);
+  color: #8b4a32;
+  margin: 20px 0;
+}
+
+.counter {
+  font-size: 20px;
+  margin-top: 20px;
+}
+
+/* FINAL */
+.final {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(circle, #fff0bd, transparent 45%),
+    #fff8f0;
+}
+
+.final h2 {
+  font-size: clamp(35px, 9vw, 65px);
+  color: #8b4a32;
+  line-height: 1.3;
+}
+
+.final p {
+  font-size: 19px;
+  line-height: 1.9;
+  margin-top: 25px;
+}
+
+.love {
+  margin-top: 35px;
+  font-size: 25px;
+  font-weight: bold;
+  color: #b85c43;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 30px;
+  background: #8b4a32;
+  color: #fff5e7;
+  font-size: 14px;
+}
+
+/* ANIMATION */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  animation: fadeUp 1s ease;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  section {
+    padding: 65px 16px;
+  }
+
+  .card,
+  .letter-box {
+    padding: 23px;
+    font-size: 16px;
+  }
+
+  .section-title {
+    font-size: 31px;
+  }
+
+  .hero p {
+    font-size: 17px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🌻 FALLING FLOWERS -->
+<div id="flowers"></div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-content">
+    <div class="small">A little something for my favorite person</div>
+
+    <h1>Our Love Story 🌻</h1>
+
+    <p>
+      One ordinary school year turned into something
+      I never expected...
+      <br>
+      <strong>us.</strong> ❤️
+    </p>
+
+    <a href="#how-we-met" class="scroll">Start our story ↓</a>
+  </div>
+</header>
+
+<!-- HOW WE MET -->
+<section id="how-we-met" class="story">
+  <div class="container">
+    <h2 class="section-title">How We Met 🌻</h2>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="card">
+          We were classmates back in <span class="highlight">Grade 11 at NCST</span>.
+          Funny enough, I didn't really notice you that much back then.
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="card">
+          We only really got to know each other when we became
+          members of the same group for a project.
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="card">
+          And somehow, while I was still thinking,
+          <span class="highlight">"He's just a stranger,"</span>
+          you were already starting to see me as a friend.
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="card">
+          I never would've guessed that the person I barely noticed
+          in Grade 11 would eventually become
+          <span class="highlight">one of the most important people in my life.</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MEMORIES -->
+<section class="memories">
+  <div class="container">
+    <h2 class="section-title">Little Memories ❤️</h2>
+
+    <div class="memory-grid">
+
+      <div class="memory">
+        🌻 The random conversations
+      </div>
+
+      <div class="memory">
+        🫶 The laughs we shared
+      </div>
+
+      <div class="memory">
+        💗 The dates and little moments
+      </div>
+
+      <div class="memory">
+        🥹 The moments we didn't want to end
+      </div>
+
+      <div class="memory">
+        🍟 Our random food trips
+      </div>
+
+      <div class="memory">
+        ❤️ Simply being together
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LOVE LETTER -->
+<section class="letter">
+  <div class="container">
+    <h2 class="section-title">A Letter For You 💌</h2>
+
+    <div class="letter-box">
+
+      To my baby,
+
+      <br><br>
+
+      It's crazy to think about how everything started.
+      We were just classmates. You were someone I didn't really
+      pay much attention to, and I never imagined that one day
+      you'd become someone this special to me.
+
+      <br><br>
+
+      Somehow, through all the conversations, laughs, random moments,
+      dates, misunderstandings, and everything in between,
+      we became <span class="highlight">us.</span>
+
+      <br><br>
+
+      Thank you for being part of my life and for giving me so many
+      memories that I can keep close to my heart.
+
+      <br><br>
+
+      I may not always know the perfect words to say,
+      but I hope you know how much you mean to me.
+
+      <br><br>
+
+      Happy first anniversary, baby.
+
+      <div class="signature">
+        With all my love,<br>
+        Your baby ❤️
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ANNIVERSARY -->
+<section class="anniversary">
+  <div class="container">
+
+    <div class="small">August 24, 2026</div>
+
+    <h2>
+      Happy 1st<br>
+      Anniversary! ❤️
+    </h2>
+
+    <p class="counter">
+      One year of us. 🌻
+    </p>
+
+    <p>
+      And hopefully, many more years,
+      memories, adventures, and little moments together.
+    </p>
+
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="container">
+
+    <div class="small">Before you leave...</div>
+
+    <h2>
+      I Love You<br>
+      So Much. 🥹❤️
+    </h2>
+
+    <p>
+      Thank you for being part of my story.
+      <br>
+      And thank you for letting me be part of yours.
+    </p>
+
+    <div class="love">
+      I LOVE YOU SO MUCHIIIIIIIIIIIEEEEEEEEE
+      BABYCAAAAAAKKKKKKEEEEEEEEEESSSSSSSSS KOOOOOOOOOOOOOOOOOOO ❤️🌻
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  Made with love, memories, and way too many feelings. 🌻❤️
+</footer>
+
+<script>
+/* 🌻 CREATE FALLING SUNFLOWERS */
+
+const flowerContainer = document.getElementById("flowers");
+
+const flowers = ["🌻", "🌻", "🌼", "✿"];
+
+for (let i = 0; i < 28; i++) {
+
+  const flower = document.createElement("div");
+
+  flower.classList.add("flower");
+
+  flower.textContent =
+    flowers[Math.floor(Math.random() * flowers.length)];
+
+  flower.style.left =
+    Math.random() * 100 + "vw";
+
+  flower.style.fontSize =
+    (14 + Math.random() * 18) + "px";
+
+  flower.style.animationDuration =
+    (6 + Math.random() * 8) + "s";
+
+  flower.style.animationDelay =
+    (-Math.random() * 12) + "s";
+
+  flowerContainer.appendChild(flower);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,428 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background: #fff8f0;
+  color: #5a3d35;
+  overflow-x: hidden;
+}
+
+/* 🌻 FALLING SUNFLOWERS */
+
+#flowers {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 999;
+}
+
+.flower {
+  position: absolute;
+  top: -70px;
+  animation: fall linear infinite;
+  opacity: 0.9;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.12));
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-70px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(55vh) rotate(180deg);
+  }
+
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+/* 🌻 HERO / COVER */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px 20px;
+
+  background:
+    radial-gradient(circle at top, #fff1c7, transparent 40%),
+    linear-gradient(135deg, #fff9ef, #ffe8df);
+
+  position: relative;
+}
+
+.hero-content {
+  max-width: 750px;
+  animation: fadeUp 1.5s ease;
+}
+
+.small {
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 13px;
+  color: #b77a3b;
+}
+
+h1 {
+  font-size: clamp(45px, 12vw, 90px);
+  color: #8b4a32;
+  margin: 15px 0;
+  line-height: 1.05;
+}
+
+.hero p {
+  font-size: 19px;
+  line-height: 1.8;
+}
+
+.scroll {
+  margin-top: 35px;
+  display: inline-block;
+  padding: 13px 25px;
+  border-radius: 30px;
+  background: #d89a45;
+  color: white;
+  text-decoration: none;
+
+  box-shadow:
+    0 8px 20px rgba(150, 90, 30, 0.2);
+
+  transition: 0.3s ease;
+}
+
+.scroll:hover {
+  transform: translateY(-4px);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+  padding: 85px 20px;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 40px;
+  color: #8b4a32;
+  margin-bottom: 40px;
+}
+
+/* CARDS */
+
+.card {
+  background: rgba(255, 255, 255, 0.88);
+  padding: 30px;
+  border-radius: 25px;
+
+  box-shadow:
+    0 10px 30px rgba(120, 70, 40, 0.12);
+
+  margin-bottom: 25px;
+
+  line-height: 1.9;
+  font-size: 17px;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+
+  box-shadow:
+    0 15px 35px rgba(120, 70, 40, 0.18);
+}
+
+.highlight {
+  color: #c77b2d;
+  font-weight: bold;
+}
+
+/* 🌻 HOW WE MET */
+
+.story {
+  background:
+    radial-gradient(circle at bottom right, #fff5d8, transparent 40%),
+    #fff0d8;
+}
+
+.timeline {
+  border-left: 3px solid #d89a45;
+  padding-left: 28px;
+  margin-left: 10px;
+}
+
+.timeline-item {
+  margin-bottom: 38px;
+  position: relative;
+}
+
+.timeline-item::before {
+  content: "🌻";
+
+  position: absolute;
+  left: -47px;
+  top: 0;
+
+  font-size: 23px;
+
+  background: #fff0d8;
+  border-radius: 50%;
+  padding: 3px;
+}
+
+/* 💕 MEMORIES */
+
+.memories {
+  background: #fff8f0;
+}
+
+.memory-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+
+  gap: 20px;
+}
+
+.memory {
+  min-height: 190px;
+
+  border-radius: 22px;
+
+  background:
+    linear-gradient(145deg, #ffe5b8, #ffd8cf);
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  padding: 25px;
+
+  font-size: 18px;
+
+  box-shadow:
+    0 8px 20px rgba(120, 70, 40, 0.1);
+
+  transition: 0.3s ease;
+}
+
+.memory:hover {
+  transform: scale(1.03);
+}
+
+/* 💌 LOVE LETTER */
+
+.letter {
+  background:
+    radial-gradient(circle at top left, #fff8d9, transparent 35%),
+    #fff0d8;
+}
+
+.letter-box {
+  background: #fffdf9;
+
+  border-radius: 25px;
+
+  padding: 38px;
+
+  box-shadow:
+    0 10px 30px rgba(120, 70, 40, 0.12);
+
+  line-height: 2;
+
+  font-size: 18px;
+}
+
+.signature {
+  margin-top: 30px;
+
+  text-align: right;
+
+  font-style: italic;
+
+  color: #a45d37;
+}
+
+/* 🎉 ANNIVERSARY */
+
+.anniversary {
+  text-align: center;
+
+  background:
+    radial-gradient(circle at center, #fff5c8, transparent 50%),
+    linear-gradient(135deg, #ffe8b6, #ffd9d9);
+}
+
+.anniversary h2 {
+  font-size: clamp(38px, 10vw, 65px);
+
+  color: #8b4a32;
+
+  margin: 25px 0;
+
+  line-height: 1.15;
+}
+
+.counter {
+  font-size: 21px;
+
+  margin-top: 20px;
+}
+
+/* ❤️ FINAL MESSAGE */
+
+.final {
+  min-height: 90vh;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+
+  background:
+    radial-gradient(circle, #fff0bd, transparent 45%),
+    #fff8f0;
+}
+
+.final h2 {
+  font-size: clamp(35px, 9vw, 65px);
+
+  color: #8b4a32;
+
+  line-height: 1.3;
+}
+
+.final p {
+  font-size: 19px;
+
+  line-height: 1.9;
+
+  margin-top: 25px;
+}
+
+.love {
+  margin-top: 35px;
+
+  font-size: 25px;
+
+  font-weight: bold;
+
+  color: #b85c43;
+
+  line-height: 1.6;
+}
+
+/* 🌻 LITTLE FLOWER DECORATIONS */
+
+.flower-divider {
+  text-align: center;
+
+  font-size: 28px;
+
+  margin: 20px 0;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+
+  padding: 30px;
+
+  background: #8b4a32;
+
+  color: #fff5e7;
+
+  font-size: 14px;
+}
+
+/* ✨ FADE ANIMATION */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0);
+  }
+}
+
+.reveal {
+  animation:
+    fadeUp 1s ease;
+}
+
+/* 📱 MOBILE */
+
+@media (max-width: 600px) {
+
+  section {
+    padding: 65px 16px;
+  }
+
+  .card {
+    padding: 23px;
+
+    font-size: 16px;
+  }
+
+  .letter-box {
+    padding: 25px;
+
+    font-size: 16px;
+  }
+
+  .section-title {
+    font-size: 32px;
+  }
+
+  .hero p {
+    font-size: 17px;
+  }
+
+  .timeline {
+    padding-left: 22px;
+  }
+
+  .timeline-item::before {
+    left: -40px;
+  }
+
+  .love {
+    font-size: 20px;
+  }
+}
